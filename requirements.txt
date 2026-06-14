@@ -1,0 +1,32 @@
+# --- Core: grafo de agentes ---
+langgraph>=1.2,<2.0
+langchain-core>=1.4,<2.0
+
+# --- Proveedor LLM ---
+# langchain-openai provee AzureChatOpenAI (Azure AI Foundry / Azure OpenAI),
+# que es el proveedor por defecto del código.
+langchain-openai>=1.2,<2.0
+# langchain-anthropic>=1.0   # descomenta si usas ANTHROPIC_API_KEY
+
+# --- Carga de variables desde .env ---
+python-dotenv>=1.0
+
+# --- Validación de salidas estructuradas (planner, redactor, crítico ATS) ---
+pydantic>=2.13,<3.0
+
+# --- Interfaz visual en terminal (banner, spinner, Markdown, paneles) ---
+rich>=13.0
+
+# --- Observabilidad: trazas + feedback humano con LangSmith ---
+langsmith>=0.8,<1.0
+
+# --- Lectura de CVs en PDF (extracción de texto) ---
+pypdf>=6.0
+
+# --- Exportación del CV final a PDF ---
+fpdf2>=2.8
+
+# --- Búsqueda web real (Tavily), para investigar la empresa de la oferta ---
+# Si TAVILY_API_KEY está en el entorno, `buscar_web` la usa; si no, búsqueda
+# simulada reproducible.
+langchain-tavily>=0.2,<1.0

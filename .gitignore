@@ -1,0 +1,10 @@
+# Secretos
+.env
+
+# Salidas generadas
+output/
+
+# Python
+__pycache__/
+*.pyc
+.venv/

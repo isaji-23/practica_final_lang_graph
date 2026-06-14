@@ -1,0 +1,48 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	ingesta(ingesta)
+	diagnostico(diagnostico)
+	revisar_plan(revisar_plan)
+	ensamblar(ensamblar)
+	revision_final(revision_final)
+	registrar_feedback(registrar_feedback)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> ingesta;
+	analisis_oferta\3aconsolidar --> diagnostico;
+	diagnostico --> revisar_plan;
+	ensamblar --> revision_final;
+	ingesta --> analisis_oferta\3a__start__;
+	mejorar_seccion\3a__end__ --> ensamblar;
+	revisar_plan -.-> ensamblar;
+	revisar_plan -.-> mejorar_seccion\3a__start__;
+	revision_final -.-> mejorar_seccion\3a__start__;
+	revision_final -.-> registrar_feedback;
+	registrar_feedback --> __end__;
+	subgraph analisis_oferta
+	analisis_oferta\3a__start__(<p>__start__</p>)
+	analisis_oferta\3aextraer_requisitos(extraer_requisitos)
+	analisis_oferta\3ainvestigar_empresa(investigar_empresa)
+	analisis_oferta\3aconsolidar(consolidar)
+	analisis_oferta\3a__start__ --> analisis_oferta\3aextraer_requisitos;
+	analisis_oferta\3a__start__ --> analisis_oferta\3ainvestigar_empresa;
+	analisis_oferta\3aextraer_requisitos --> analisis_oferta\3aconsolidar;
+	analisis_oferta\3ainvestigar_empresa --> analisis_oferta\3aconsolidar;
+	end
+	subgraph mejorar_seccion
+	mejorar_seccion\3a__start__(<p>__start__</p>)
+	mejorar_seccion\3aredactor(redactor)
+	mejorar_seccion\3acritico_ats(critico_ats)
+	mejorar_seccion\3a__end__(<p>__end__</p>)
+	mejorar_seccion\3a__start__ --> mejorar_seccion\3aredactor;
+	mejorar_seccion\3acritico_ats -.-> mejorar_seccion\3a__end__;
+	mejorar_seccion\3acritico_ats -.-> mejorar_seccion\3aredactor;
+	mejorar_seccion\3aredactor --> mejorar_seccion\3acritico_ats;
+	end
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
